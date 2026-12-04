@@ -1,0 +1,192 @@
+.\" Manual page for sls
+.TH SLS 1 "December 2026" "sls 1.0.0" "User Commands"
+.SH NAME
+sls \- super ls: an enhanced directory lister (ls-compatible, 100+ features)
+.SH SYNOPSIS
+.B sls
+[\fIOPTIONS\fR] [\fIPATH\fR...]
+.SH DESCRIPTION
+.B sls
+lists directory contents like
+.BR ls (1)
+and adds a tree view, name search, disk-usage analysis, git status
+integration, file previews, structured output (JSON/CSV/TSV/Markdown),
+colors, icons and many listing refinements.  It is a single bash script
+and requires only GNU coreutils/findutils.
+.SH OPTIONS
+.SS Listing
+.TP
+.BR \-1 ", " \-\-one
+one entry per line
+.TP
+.BR \-x ", " \-\-across
+fill rows across instead of down
+.TP
+.BR \-l ", " \-\-long
+long format with full metadata
+.TP
+.BR \-T ", " \-\-tree
+tree view with box-drawing connectors
+.TP
+.BR \-R ", " \-\-recursive
+recursive listing with per-directory headers
+.TP
+.BR \-L ", " \-\-level=\fIN\fR
+depth limit for tree and recursion
+.TP
+.BR \-a ", " \-\-all ", " \-A ", " \-\-almost\-all
+show hidden files (with / without . and ..)
+.TP
+.BR \-d ", " \-\-directory
+list directories themselves
+.TP
+.BR \-F ", " \-\-classify
+append type suffixes (/ @ * = | >)
+.TP
+.B \-\-tree\-size
+show sizes inside tree view
+.TP
+.B \-\-follow\-symlinks
+descend into symlinked directories (loop-protected)
+.TP
+.B \-\-find=\fIGLOB\fR
+search a whole tree by name
+.TP
+.B \-\-count
+print the number of matched entries
+.SS Sizes and time
+.TP
+.BR \-h ", " \-\-human ", " \-\-si ", " \-\-bytes
+size formats (1024-based, 1000-based, raw)
+.TP
+.B \-\-block\-size=\fIN\fR
+scale sizes
+.TP
+.BR \-S ", " \-t ", " \-u ", " \-c ", " \-v ", " \-X ", " \-U ", " \-r
+sort by size, mtime, atime, ctime, version, extension, none; reverse
+.TP
+.B \-\-sort=\fIKEY\fR
+name|size|time|atime|ctime|birth|version|extension|inode|none
+.TP
+.B \-\-time=\fIKEY\fR
+mtime|atime|ctime|birth
+.TP
+.B \-\-time\-style=\fIS\fR
+default|relative|long\-iso|iso|full\-iso
+.TP
+.B \-\-full\-time
+full ISO timestamps
+.TP
+.B \-\-group\-directories\-first\fR/\fB\-last
+order directories first or last
+.SS Filters
+.TP
+.B \-\-filter=\fIGLOB\fR ", " \-\-grep=\fIREGEX\fR
+keep matching entries
+.TP
+.BR \-I ", " \-\-exclude=\fIGLOB\fR
+hide matching names (repeatable)
+.TP
+.B \-\-exclude\-regexp=\fIREGEX\fR ", " \-\-ignore\-case
+more filtering controls
+.TP
+.B \-\-dirs\-only ", " \-\-files\-only ", " \-\-links\-only ", " \-\-exec\-only
+type filters
+.TP
+.B \-\-min\-size=\fIS\fR ", " \-\-max\-size=\fIS\fR
+size bounds (10K, 2M, 1G, ...)
+.TP
+.B \-\-no\-backup ", " \-\-git\-changes
+hide backup files; show only git-modified entries
+.SS Git
+.TP
+.B \-\-git ", " \-\-no\-git
+force / disable per-file status letters
+.PP
+Letters: M modified, A added, D deleted, R renamed, C copied,
+T typechange, ? untracked, ! conflict, i ignored (dimmed).
+.SS Space analysis
+.TP
+.B \-\-du
+per-child sizes with percentage bars
+.TP
+.B \-\-total\-size
+du \-sh style summary per path
+.TP
+.B \-\-largest=\fIN\fR ", " \-\-newest=\fIN\fR ", " \-\-oldest=\fIN\fR
+top-N files
+.TP
+.B \-\-duplicates[=name|hash]
+find duplicate files
+.TP
+.B \-\-stats ", " \-\-empty\-dirs
+tree summary report; list empty directories
+.SS Output formats
+.TP
+.B \-\-json ", " \-\-csv ", " \-\-tsv ", " \-\-markdown
+structured output (JSON nests in \-\-tree mode)
+.TP
+.BR \-0 ", " \-\-nul
+NUL-terminated names
+.TP
+.B \-\-color=\fIWHEN\fR ", " \-\-icons
+color mode (always|auto|never) and emoji icons
+.TP
+.B \-\-header ", " \-\-footer
+section banner and summary line
+.TP
+.B \-\-absolute ", " \-\-mounts ", " \-\-octal\-permissions
+extra path and permission details
+.SS Preview
+.TP
+.BR \-P ", " \-\-preview[=\fIN\fR]
+show first N lines of each text file
+.TP
+.B \-\-preview\-limit=\fIN\fR
+cap the number of previews
+.SS Presets and meta
+.TP
+.B \-\-classic ", " \-\-ll ", " \-\-la ", " \-\-lx ", " \-\-lt
+ready-made option bundles
+.TP
+.BR \-\-help ", " \-\-version ", " \-\-features ", " \-\-completions
+documentation and helpers
+.SH ENVIRONMENT
+.TP
+.B SLS_OPTIONS
+default arguments, real arguments win
+.TP
+.B NO_COLOR ", " CLICOLOR_FORCE
+standard color control
+.SH FILES
+.TP
+.I ~/.config/sls/sls.conf " or" " " ~/.slsrc
+KEY=VALUE defaults: ICONS GIT COLOR SORT FORMAT TIME_STYLE GROUP_DIRS LEVEL
+HUMAN HEADER FOOTER
+.SH EXIT STATUS
+0 on success, 1 on minor errors (some paths inaccessible), 2 on usage errors.
+.SH EXAMPLES
+.TP
+.B sls \-T
+tree of the current directory
+.TP
+.B sls \-\-du
+what eats your space here
+.TP
+.B sls \-\-git \-l
+long listing with git status letters
+.TP
+.B sls \-\-find=\(aq*.log\(aq
+find all log files under the current tree
+.TP
+.B sls \-\-json \-\-tree > tree.json
+machine-readable tree
+.SH SEE ALSO
+.BR ls (1),
+.BR eza (1),
+.BR tree (1)
+.SH BUGS
+Wide (CJK) characters may misalign columns; names containing the field
+separator byte are not supported.
+.SH AUTHOR
+Written as a demonstration tool.  MIT licensed.
